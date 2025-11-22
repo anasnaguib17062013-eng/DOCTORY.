@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doktoory</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f2f7ff; }
+    .page { display: none; padding: 40px; text-align: center; }
+    .active { display: block; }
+    h1 { font-size: 40px; margin-bottom: 20px; }
+    select, button { padding: 12px; font-size: 18px; margin-top: 20px; }
+    .doctor { margin: 20px auto; padding: 20px; background: white; width: 300px; border-radius: 10px; }
+    button { cursor: pointer; border: none; border-radius: 8px; background: #2c6ed5; color: white; }
+    select { border-radius: 8px; border: 1px solid #cbd9ff; }
+  </style>
+</head>
+<body>
+
+  <!-- HOME PAGE -->
+  <div id="home" class="page active">
+    <h1>We are a website helping you find your doctor</h1>
+    <h2>Have a good journey</h2>
+    <h3>Life is easy</h3>
+    <button onclick="goTo('gov')">Start</button>
+  </div>
+
+  <!-- GOVERNMENT PAGE -->
+  <div id="gov" class="page">
+    <h1>Enter your government</h1>
+    <select id="govSelect">
+      <option value="">Select</option>
+      <option>القاهره</option>
+      <option>الدقهليه</option>
+      <option>الجيزه</option>
+      <option>الاسكندريه</option>
+      <option>اسوان</option>
+      <option>المنوفيه</option>
+      <option>دمياط</option>
+    </select>
+    <br>
+    <button onclick="goTo('specialty')">Next</button>
+  </div>
+
+  <!-- SPECIALTY PAGE -->
+  <div id="specialty" class="page">
+    <h1>Enter your specialty</h1>
+    <select id="specSelect">
+      <option value="">Select</option>
+      <option>اطفال</option>
+      <option>باطنه</option>
+      <option>اذن و حنجره</option>
+      <option>نساء و توليد</option>
+      <option>عيون</option>
+      <option>اسنان</option>
+      <option>عظام</option>
+      <option>جلديه</option>
+    </select>
+    <br>
+    <button onclick="searchDoctors()">Search</button>
+  </div>
+
+  <!-- RESULTS PAGE -->
+  <div id="results" class="page">
+    <h1>Available Doctors</h1>
+    <div id="doctorList"></div>
+  </div>
+
+  <!-- TIMES PAGE -->
+  <div id="times" class="page">
+    <h1>Choose a Time</h1>
+    <div id="timeList"></div>
+  </div>
+
+  <!-- THANK YOU PAGE -->
+  <div id="thankyou" class="page">
+    <h1>Thank you</h1>
+    <h2>We hope to be good</h2>
+  </div>
+
+  <script>
+    function goTo(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(page).classList.add('active');
+    }
+
+    const fakeDoctors = {
+      "القاهره": ["د. احمد خالد", "د. سامح منصور", "د. مروان طارق", "د. كريم هاني", "د. يوسف احمد", "د. محمد رضا", "د. حسن فوزي", "د. فادي سامي"],
+      "الدقهليه": ["د. مازن يحيى", "د. رؤوف سمير", "د. كريم علي", "د. محمد سامي", "د. احمد فتحي", "د. سامر نادر", "د. رامي عبد الله", "د. حسين عادل"],
+      "الجيزه": ["د. طارق عادل", "د. رامي سعيد", "د. هاني سامي", "د. كريم مختار", "د. شادي حسن", "د. سيف محمد", "د. يوسف نبيل", "د. شريف ماهر"],
+      "الاسكندريه": ["د. يزن احمد", "د. سليم هاني", "د. عمر سامي", "د. كريم حمدي", "د. يوسف عماد", "د. مازن نبيل", "د. زياد خالد", "د. فادي هاني"],
+      "اسوان": ["د. اشرف محمد", "د. احمد امين", "د. كريم حسين", "د. ياسر سمير", "د. فهد صلاح", "د. حسن مجدي", "د. سامي محسن", "د. ربيع احمد"],
+      "المنوفيه": ["د. يونس احمد", "د. مالك خالد", "د. سامح رجب", "د. شادي نادر", "د. محمد علي", "د. يوسف ابراهيم", "د. حسام سليم", "د. كريم طه"],
+      "دمياط": ["د. فادي محمد", "د. ايهاب عماد", "د. رامي طارق", "د. كريم محمود", "د. شريف علاء", "د. احمد ياسر", "د. يوسف عادل", "د. سيف حمدي"]
+    };
+
+    const specialties = ["اطفال", "باطنه", "اذن و حنجره", "نساء و توليد", "عيون", "اسنان", "عظام", "جلديه"];
+
+    function searchDoctors() {
+      const gov = document.getElementById('govSelect').value;
+      const spec = document.getElementById('specSelect').value;
+
+      if (!gov || !spec) return;
+
+      const list = document.getElementById('doctorList');
+      list.innerHTML = '';
+
+      const names = fakeDoctors[gov];
+      const index = specialties.indexOf(spec);
+
+      // create 8 fake doctors covering all specialties (one per specialty)
+      for (let i = 0; i < names.length; i++) {
+        const doctorName = names[i];
+        const doctorSpec = specialties[i % specialties.length];
+        const phone = "0100" + Math.floor(Math.random() * 90000 + 10000);
+        const div = document.createElement('div');
+        div.className = 'doctor';
+        div.innerHTML = `<h3>${doctorName}</h3><p>تخصص: ${doctorSpec}</p><p>Phone: ${phone}</p><button onclick="chooseTime('${doctorName}')">Choose</button>`;
+        list.appendChild(div);
+      }
+
+      goTo('results');
+    }
+
+    function chooseTime(doctorName) {
+      const container = document.getElementById('timeList');
+      container.innerHTML = '<h2>' + doctorName + '</h2>';
+      for (let h = 4; h <= 10; h++) {
+        const btn = document.createElement('button');
+        btn.innerText = `${h}:00`;
+        btn.onclick = () => {
+          // simulate booking
+          goTo('thankyou');
+        };
+        container.appendChild(btn);
+        container.appendChild(document.createElement('br'));
+      }
+      goTo('times');
+    }
+  </script>
+
+</body>
+</html>
